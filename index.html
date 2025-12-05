@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Виховання Вуст</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: #000 !important;
+  color: #FFF !important;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  margin: 0;
+  overflow-y: auto;
+  -webkit-text-size-adjust: 100%;
+  background-color: #000 !important;
+}
+
+.card {
+  width: 100%;
+  max-width: 980px;
+  padding: 0;
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+h1 {
+  font-size: 22px;
+  color: #FFF !important;
+  letter-spacing: 0.01em;
+  text-align: left;
+  word-break: break-word;
+  line-height: 1.4;
+  white-space: pre-line;
+  flex: 1;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+button {
+  background: #555;
+  border: none;
+  color: #FFF;
+  padding: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+
+button:active {
+  background: #777;
+}
+
+button svg {
+  width: 28px;
+  height: 28px;
+}
+
+.image-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.para {
+  background: transparent !important;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 15px;
+  min-height: 50px;
+  overflow: visible;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.word {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: transparent !important;
+  transition: transform 200ms ease-out, opacity 400ms ease-in-out;
+  user-select: none;
+  color: #FFF !important;
+  font-size: 18px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.dim {
+  opacity: 0.3;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+  .header {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  .word {
+    font-size: 16px;
+    padding: 4px 6px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="card" role="main">
+  <div class="header">
+    <h1>Блок 4.
+ВИХОВАННЯ ВУСТ, 2025, 120 × 300 см,
+20 робіт формату 40 × 30 см і 2 роботи формату 40 × 60 см, антиживопис.</h1>
+    <div class="button-group">
+      <button id="muteBtn" aria-label="Звук" style="background: #333;">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 20 6 C 22 6 25 8 26 12 C 27 16 26 20 24 23 C 23 24 22 25 20 25" 
+                stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M 20 10 C 21 10 22 11 22.5 13 C 23 15 22.5 17 21 18.5" 
+                stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M 19 24 C 18 25 17 25.5 16 25" 
+                stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+      <button id="freezeBtn" aria-label="Заморозити">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="4" x2="16" y2="28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="4" y1="16" x2="28" y2="16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="7" y1="7" x2="25" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="25" y1="7" x2="7" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="13" y2="7" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="19" y2="7" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="28" x2="13" y2="25" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="28" x2="19" y2="25" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="4" y1="16" x2="7" y2="13" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="4" y1="16" x2="7" y2="19" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="28" y1="16" x2="25" y2="13" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="28" y1="16" x2="25" y2="19" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="7" x2="9" y2="5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="7" x2="5" y2="9" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="7" x2="23" y2="5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="7" x2="27" y2="9" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="25" x2="5" y2="23" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="25" x2="9" y2="27" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="25" x2="27" y2="23" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="25" x2="23" y2="27" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="image-container">
+    <img src="fragment Lips.png" alt="Виховання Вуст">
+  </div>
+
+  <div class="para"><div class="line" id="p1"></div></div>
+  <div class="para"><div class="line" id="p2"></div></div>
+  <div class="para"><div class="line" id="p3"></div></div>
+</div>
+
+<script>
+/* ---------- ТЕКСТ ---------- */
+const texts = [
+"«Виховання Вуст» — це четверта фаза проєкту «Глобальна Адаптація», в якій центр уваги зміщується до мови як головного інструмента переналаштування реальності. Якщо «Механіка обнулення» фіксує редукцію суб'єкта, «Тяжіння до горизонту» — нав'язаний вектор руху, а «Інвентаризація пріоритетів» — перескладання внутрішньої ієрархії цінностей, то в блоці «Виховання Вуст» показано момент, коли саме мовлення стає полем глобального експерименту. Тут людина не просто думає й відчуває інакше — вона навчається мислити й говорити, підкоряючись логіці нової семантичної дисципліни.",
+"Візуальний ряд блоку вибудуваний як серія гротескних уроків, заснованих на впізнаваних образах з історії мистецтва. Класичні сюжети переосмислюються в антиканонічній манері. Глядач легко зчитує знайомі композиції, але виявляє, що їх переписано під потреби євангелія нової глобальної комунікаційної дисципліни. Усе, що проговорюється й зображується, заздалегідь вбудовано у зовнішній сценарій, перетворюючись на елемент єдиного комунікативного протоколу, де сенс важить менше, ніж послух переформатованій матриці буття.",
+"Художник розглядає цей блок як критичну точку, в якій глобальна система намагається захопити останній ресурс людської автономії — здатність називати речі своїми іменами й показує, як мова може стати механізмом упокорення. Цей блок попереджає про момент, коли людина добровільно відмовляється від права на внутрішній дисонанс, і її думки та мовлення остаточно вбудовуються в систему."
+];
+
+let originalOrder = {};
+let textFrozen = false;
+
+function buildLinesFromOriginal() {
+  ['p1','p2','p3'].forEach((id, idx) => {
+    const cont = document.getElementById(id);
+    if (!cont) return;
+    cont.innerHTML = '';
+    const words = texts[idx].split(/\s+/).filter(Boolean);
+    originalOrder[id] = words.slice();
+    words.forEach(w => {
+      const sp = document.createElement('span');
+      sp.className = 'word';
+      sp.textContent = w;
+      cont.appendChild(sp);
+    });
+  });
+}
+
+function hideRandomFraction(fraction) {
+  document.querySelectorAll('.line').forEach(line => {
+    const spans = Array.from(line.children);
+    if (!spans.length) return;
+    spans.forEach(s => s.classList.remove('hidden'));
+    const numToHide = Math.floor(spans.length * fraction);
+    const indices = Array.from({length: spans.length}, (_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    for (let i = 0; i < numToHide; i++) {
+      spans[indices[i]].classList.add('hidden');
+    }
+  });
+}
+
+function setup() {
+  buildLinesFromOriginal();
+  hideRandomFraction(0.4); // 60% видно
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setup);
+} else {
+  setup();
+}
+
+function shuffleAndFade() {
+  if (textFrozen) return;
+  document.querySelectorAll('.line').forEach(line => {
+    const spans = Array.from(line.children);
+    if (spans.length < 2) return;
+
+    const swaps = Math.max(1, Math.floor(spans.length * 0.06));
+    for (let s = 0; s < swaps; s++) {
+      const i = Math.floor(Math.random() * spans.length);
+      const j = Math.floor(Math.random() * spans.length);
+      if (i === j) continue;
+      const a = spans[i], b = spans[j];
+      a.style.transform = 'scale(1.05)';
+      b.style.transform = 'scale(1.05)';
+      setTimeout(() => {
+        try { a.parentNode.insertBefore(b, a); } catch(e){}
+        a.style.transform = '';
+        b.style.transform = '';
+      }, 200);
+    }
+
+    const visible = spans.filter(s => !s.classList.contains('hidden'));
+    const hidden = spans.filter(s => s.classList.contains('hidden'));
+    const numToSwap = Math.max(1, Math.floor(spans.length * 0.3));
+
+    for (let i = 0; i < numToSwap && visible.length && hidden.length; i++) {
+      const vi = Math.floor(Math.random() * visible.length);
+      const wordToHide = visible[vi];
+      wordToHide.classList.add('hidden');
+      visible.splice(vi, 1);
+
+      const hi = Math.floor(Math.random() * hidden.length);
+      const wordToShow = hidden[hi];
+      setTimeout(() => wordToShow.classList.remove('hidden'),
+                 2000 + Math.random() * 1000);
+      hidden.splice(hi, 1);
+    }
+
+    spans.forEach(sp => {
+      if (Math.random() < 0.07) sp.classList.toggle('dim');
+      else sp.classList.remove('dim');
+    });
+  });
+}
+
+const freezeBtn = document.getElementById('freezeBtn');
+freezeBtn.onclick = () => {
+  if (textFrozen) return;
+  textFrozen = true;
+  freezeBtn.style.background = '#777';
+  ['p1','p2','p3'].forEach(id => {
+    const cont = document.getElementById(id);
+    if (!cont) return;
+    cont.innerHTML = '';
+    const words = originalOrder[id];
+    words.forEach(w => {
+      const sp = document.createElement('span');
+      sp.className = 'word';
+      sp.textContent = w;
+      cont.appendChild(sp);
+    });
+  });
+  const freezeDuration = 2000 + Math.random() * 1000;
+  setTimeout(() => {
+    textFrozen = false;
+    freezeBtn.style.background = '#555';
+    hideRandomFraction(0.4);
+  }, freezeDuration);
+};
+
+(function startTextLoop() {
+  function step() {
+    const baseDelay = 4400;
+    if (!textFrozen) shuffleAndFade();
+    setTimeout(step, baseDelay);
+  }
+  step();
+})();
+
+/* ---------- Аудио: треугольные струнные, без вибрато, 3 инструмента (скрипка, альт, бас) ---------- */
+let audioCtx = null, masterGain = null;
+let orc = { mute:true, running:false };
+let timers = [];
+
+// Убрали виолончель: только скрипка, альт, бас
+const instruments = [
+  {name:'violin', range:[440,880],  pan:-0.5},
+  {name:'viola',  range:[220,440],  pan: 0.0},
+  {name:'bass',   range:[55,110],   pan: 0.7}
+];
+
+function rand(a,b){ return a + Math.random()*(b-a); }
+
+function initAudio(){
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0;
+  masterGain.connect(audioCtx.destination);
+  orc.running = true;
+}
+
+// TRIANGLE + НИКАКОГО вибрато
+function playNote(instr, freq, start, dur, vol){
+  const o = audioCtx.createOscillator();
+  o.type = 'triangle'; // мягкий, меньше «резины»
+
+  o.frequency.setValueAtTime(freq, start);
+
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0, start);
+  const attack  = rand(0.03, 0.09);
+  const release = rand(0.15, 0.3);
+  g.gain.linearRampToValueAtTime(vol, start + attack);
+  g.gain.setValueAtTime(vol, start + dur - release);
+  g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+  const f = audioCtx.createBiquadFilter();
+  f.type = 'lowpass';
+  if (instr.name === 'bass') {
+    f.frequency.value = rand(300, 800);    // бас — глуше по верху
+  } else {
+    f.frequency.value = rand(900, 2200);   // скрипка/альт — мягкие, но читаемые
+  }
+
+  const panner = audioCtx.createStereoPanner();
+  const panJitter = rand(-0.08, 0.08);
+  panner.pan.value = Math.max(-1, Math.min(1, instr.pan + panJitter));
+
+  o.connect(g);
+  g.connect(f);
+  f.connect(panner);
+  panner.connect(masterGain);
+
+  // БЕЗ вибрато: никаких дополнительных осцилляторов
+  o.start(start);
+  o.stop(start + dur);
+}
+
+/* фраза инструмента */
+function phraseForInstrument(instr){
+  if (!audioCtx || orc.mute) return;
+
+  const now   = audioCtx.currentTime;
+  const notes = 1 + Math.floor(Math.random()*5);
+  let base    = rand(instr.range[0], instr.range[1]) * rand(0.9,1.1);
+
+  let t = now;
+  for (let i = 0; i < notes; i++) {
+    const gap = rand(0.18, 0.9);
+    t += gap;
+
+    const semi  = (Math.floor(Math.random()*9) - 4);
+    const ratio = Math.pow(2, semi/12);
+    base = base * ratio;
+
+    const dur = rand(0.3, 1.0);
+    let volBase;
+    if (instr.name === 'bass') {
+      volBase = rand(0.18, 0.32); // бас громче
+    } else {
+      volBase = rand(0.08, 0.22);
+    }
+    playNote(instr, base, t, dur, volBase);
+  }
+}
+
+/* отдельный басовый "бом-бом" */
+function bassBoomPattern(){
+  if (!audioCtx || orc.mute) return;
+  const now = audioCtx.currentTime;
+  const hits = 1 + Math.floor(Math.random()*3);
+  let t = now + rand(0.2, 0.8);
+
+  for (let i = 0; i < hits; i++) {
+    const freq = rand(40, 65);
+    const dur  = rand(0.5, 1.1);
+    const vol  = rand(0.28, 0.4);      // ещё чуть громче
+    playNote(instruments[2], freq, t, dur, vol);
+    t += rand(0.4, 1.0);
+  }
+
+  const delay = rand(1800, 4500);
+  const id = setTimeout(bassBoomPattern, delay);
+  timers.push(id);
+}
+
+/* цикл инструмента */
+function loopInstrument(instr){
+  if (!orc.running || orc.mute) return;
+  if (Math.random() < 0.7) {
+    phraseForInstrument(instr);
+  }
+  const nextDelay = rand(400, 4000);
+  const id = setTimeout(() => loopInstrument(instr), nextDelay);
+  timers.push(id);
+}
+
+/* Пульсация общей громкости */
+function volumePulse(){
+  if (orc.mute || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const target = rand(0.35, 0.7);
+  masterGain.gain.cancelScheduledValues(now);
+  masterGain.gain.linearRampToValueAtTime(target, now + 1.2);
+  const id = setTimeout(volumePulse, rand(3500, 6500));
+  timers.push(id);
+}
+
+function startCacophony(){
+  stopCacophony();
+  instruments.forEach(instr => loopInstrument(instr));
+  bassBoomPattern();
+  volumePulse();
+}
+
+function stopCacophony(){
+  timers.forEach(id => clearTimeout(id));
+  timers.length = 0;
+}
+
+const muteBtn = document.getElementById('muteBtn');
+muteBtn.onclick = () => {
+  if (!audioCtx) {
+    initAudio();
+  } else if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+
+  orc.mute = !orc.mute;
+  if (!audioCtx || !masterGain) return;
+
+  const now = audioCtx.currentTime;
+  masterGain.gain.cancelScheduledValues(now);
+  masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+
+  const targetGain = orc.mute ? 0 : 0.7;  // общая громкость повышенная
+  masterGain.gain.linearRampToValueAtTime(targetGain, now + 0.4);
+
+  muteBtn.style.background = orc.mute ? '#333' : '#555';
+
+  if (!orc.mute && orc.running) {
+    startCacophony();
+  } else {
+    stopCacophony();
+  }
+};
+</script>
+</body>
+</html>
